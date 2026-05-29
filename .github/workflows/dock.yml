@@ -1,0 +1,12 @@
+name: dockflow
+on: push
+
+jobs:
+ dockflowjob:
+  runs-on: ubuntu-latest
+  steps:
+    - name: dockimage
+      run: |
+        echo "FROM nginx" > Dockerfile
+        docker build -t docknginx .
+      
